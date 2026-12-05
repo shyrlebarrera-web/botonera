@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#160A22">
+<title>Botonera · Shyrle Elaine</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#160A22;color:#FBF4F8;font-family:Roboto,"Segoe UI",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#app{height:100%;padding:12px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+background-color:#160A22;background-image:radial-gradient(circle at 20% 10%,rgba(168,85,247,.35),rgba(0,0,0,0) 50%),radial-gradient(circle at 90% 90%,rgba(224,71,138,.3),rgba(0,0,0,0) 50%)}
+.caja{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:8px 12px}
+.eti{font-size:15px;color:rgba(251,244,248,.7)}
+.fila{display:-webkit-flex;display:flex;margin-bottom:10px}
+#hora{font-size:30px;font-weight:500;line-height:1.2}
+#act{width:72px;margin-left:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#FBF4F8;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#sig{font-size:28px;font-weight:500;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msg{font-size:17px;font-weight:500;color:rgba(251,244,248,.75);min-height:24px;margin-top:4px}
+.bt{position:relative;overflow:hidden;-webkit-flex:1;flex:1;width:100%;margin-top:10px;border-radius:18px;font-size:34px;font-weight:500;border:none;color:#fff;
+display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.bt svg{margin-right:14px}
+.bt:active,#act:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.bt.ocupado{opacity:.6}
+#bi{background:#007A33}
+#bf{background:#E00000}
+.bt:after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;
+background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);
+-webkit-transform:translateX(-160%) skewX(-20deg);transform:translateX(-160%) skewX(-20deg);
+-webkit-animation:brillo 3.2s ease-in-out infinite;animation:brillo 3.2s ease-in-out infinite}
+#bf:after{-webkit-animation-delay:1.6s;animation-delay:1.6s}
+@-webkit-keyframes brillo{0%{-webkit-transform:translateX(-160%) skewX(-20deg)}45%,100%{-webkit-transform:translateX(330%) skewX(-20deg)}}
+@keyframes brillo{0%{transform:translateX(-160%) skewX(-20deg)}45%,100%{transform:translateX(330%) skewX(-20deg)}}
+#config{display:none;height:100%;padding:24px 16px;background:#160A22}
+#config h1{font-size:24px;font-weight:500;margin-bottom:8px}
+#config p{font-size:16px;color:rgba(251,244,248,.75);margin-bottom:16px;line-height:1.4}
+#clave{width:100%;height:56px;font-size:22px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#FBF4F8}
+#guardar{width:100%;height:64px;margin-top:14px;font-size:22px;font-weight:500;border-radius:14px;border:none;background:#007A33;color:#fff}
+#cmsg{margin-top:14px;font-size:17px;min-height:24px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="fila">
+    <div class="caja" style="-webkit-flex:1;flex:1">
+      <div class="eti">Hora</div>
+      <div id="hora">--:--</div>
+    </div>
+    <button id="act" aria-label="Actualizar">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FBF4F8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8.1 8.1 0 0 0-15.5-2m-.5-4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg>
+    </button>
+  </div>
+  <div class="caja">
+    <div class="eti">Siguiente</div>
+    <div id="sig">Cargando…</div>
+    <div id="msg"></div>
+  </div>
+  <button class="bt" id="bi">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-2h.208a6 6 0 0 1-5.012-2.7l-.196-.3c-.312-.479-1.407-2.388-3.286-5.728a1.5 1.5 0 0 1 .536-2.022a1.867 1.867 0 0 1 2.28.28l1.47 1.47"/></svg>Iniciar
+  </button>
+  <button class="bt" id="bf">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4-4"/></svg>Terminar
+  </button>
+</div>
+
+<div id="config">
+  <h1>Configurar botonera</h1>
+  <p>Escribe la clave del reloj (RELOJ_CLAVE). Solo se pide una vez y queda guardada en este teléfono.</p>
+  <input id="clave" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Clave">
+  <button id="guardar">Guardar</button>
+  <div id="cmsg"></div>
+</div>
+
+<script>
+(function () {
+  var URL_API = 'https://script.google.com/macros/s/AKfycbw10gjH3pxLfX0UsVsCyHsevtVuFs5Fx2AoqJmxriaioN4UzQoQDggGUvpywjNAyoA/exec';
+  var VERDE = '#5DCAA5', ROJO = '#F09595', AMBAR = '#FAC775', GRIS = 'rgba(251,244,248,.75)';
+  var ocupado = false, toquesHora = 0, tToques = null;
+
+  function $(id) { return document.getElementById(id); }
+  function leerClave() { try { return localStorage.getItem('reloj_k') || ''; } catch (e) { return window._k || ''; } }
+  function guardarClave(k) { try { localStorage.setItem('reloj_k', k); } catch (e) { window._k = k; } }
+  function borrarClave() { try { localStorage.removeItem('reloj_k'); } catch (e) { window._k = ''; } }
+
+  function msg(t, c) { var e = $('msg'); e.textContent = t || ''; e.style.color = c || GRIS; }
+
+  function reloj() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'p. m.' : 'a. m.';
+    h = h % 12 || 12;
+    $('hora').textContent = h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+
+  function hm(s) { return String(s).replace(/\s?PM$/i, ' p. m.').replace(/\s?AM$/i, ' a. m.'); }
+
+  function pedir(accion, k, listo) {
+    var x = new XMLHttpRequest();
+    x.open('GET', URL_API + '?reloj=' + accion + '&k=' + encodeURIComponent(k) + '&_=' + new Date().getTime(), true);
+    x.timeout = 25000;
+    x.onload = function () { listo(x.status === 200 ? String(x.responseText || '') : null); };
+    x.onerror = function () { listo(null); };
+    x.ontimeout = function () { listo(null); };
+    x.send();
+  }
+
+  function pintarEstado(t, conMensaje) {
+    var sig = 'No hay más citas hoy', en = '';
+    var lineas = t.split('\n');
+    for (var i = 0; i < lineas.length; i++) {
+      var l = lineas[i];
+      if (l.indexOf('Sigue:') >= 0) sig = hm(l.split('Sigue:')[1].replace(/^\s+/, ''));
+      if (l.indexOf('En atención:') >= 0) en = l.split('En atención:')[1].replace(/^\s+/, '');
+    }
+    $('sig').textContent = sig;
+    if (conMensaje) msg(en ? 'Atendiendo: ' + en : 'Nadie en atención');
+  }
+
+  function estado(conMensaje) {
+    var k = leerClave(); if (!k) return mostrarConfig();
+    pedir('estado', k, function (t) {
+      if (t === null) { msg('Sin conexión. Revisa el Wi-Fi.', ROJO); return; }
+      if (t.indexOf('Clave no válida') >= 0) { borrarClave(); mostrarConfig('La clave guardada ya no sirve. Escríbela de nuevo.'); return; }
+      pintarEstado(t, conMensaje);
+    });
+  }
+
+  function accion(cual) {
+    if (ocupado) return;
+    var k = leerClave(); if (!k) return mostrarConfig();
+    ocupado = true; $('bi').className = $('bf').className = 'bt ocupado';
+    msg(cual === 'inicio' ? 'Iniciando…' : 'Terminando…');
+    pedir(cual, k, function (t) {
+      ocupado = false; $('bi').className = $('bf').className = 'bt';
+      if (t === null) { msg('Sin conexión. No se marcó nada.', ROJO); return; }
+      if (t.indexOf('Clave no válida') >= 0) { borrarClave(); mostrarConfig('La clave guardada ya no sirve. Escríbela de nuevo.'); return; }
+      t = t.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, '');
+      var c = /^Iniciada/.test(t) ? VERDE : /^Terminada/.test(t) ? ROJO : AMBAR;
+      msg(hm(t.replace(/ · (\d{1,2}:\d{2} [AP]M)/, function (a, b) { return ' · ' + hm(b); })), c);
+      estado(false);
+    });
+  }
+
+  function mostrarConfig(aviso) {
+    $('app').style.display = 'none'; $('config').style.display = 'block';
+    $('cmsg').textContent = aviso || ''; $('cmsg').style.color = AMBAR;
+  }
+  function mostrarApp() { $('config').style.display = 'none'; $('app').style.display = ''; }
+
+  $('guardar').onclick = function () {
+    var k = String($('clave').value || '').replace(/\s+/g, '');
+    if (!k) { $('cmsg').textContent = 'Escribe la clave primero.'; $('cmsg').style.color = AMBAR; return; }
+    $('cmsg').textContent = 'Comprobando…'; $('cmsg').style.color = GRIS;
+    pedir('estado', k, function (t) {
+      if (t === null) { $('cmsg').textContent = 'Sin conexión. Revisa el Wi-Fi.'; $('cmsg').style.color = ROJO; return; }
+      if (t.indexOf('Clave no válida') >= 0) { $('cmsg').textContent = 'Clave incorrecta. Revísala.'; $('cmsg').style.color = ROJO; return; }
+      guardarClave(k); $('clave').value = ''; mostrarApp(); pintarEstado(t, true);
+    });
+  };
+
+  $('bi').onclick = function () { accion('inicio'); };
+  $('bf').onclick = function () { accion('fin'); };
+  $('act').onclick = function () { msg('Actualizando…'); estado(true); };
+
+  // Tocar la hora 5 veces seguidas abre la configuración (para cambiar la clave)
+  $('hora').parentNode.onclick = function () {
+    toquesHora++; clearTimeout(tToques);
+    tToques = setTimeout(function () { toquesHora = 0; }, 2000);
+    if (toquesHora >= 5) { toquesHora = 0; mostrarConfig('Escribe la clave nueva.'); }
+  };
+
+  reloj(); setInterval(reloj, 10000);
+  if (leerClave()) estado(true); else mostrarConfig();
+  setInterval(function () { if (!ocupado && leerClave()) estado(false); }, 60000);
+})();
+</script>
+</body>
+</html>
